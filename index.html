@@ -53,9 +53,9 @@ button,input{font:inherit;color:inherit}a{color:inherit;text-decoration-color:va
 .texto{font-size:1.2em;line-height:1.48}.texto strong{color:var(--vinho)}
 .vn{font-size:.55em;color:var(--sombra);vertical-align:.6em;line-height:0;margin-right:.25em}
 .grego{color:var(--ink2);font-size:.98em}.heb{font-family:"Frank Ruhl Libre",serif;white-space:nowrap}
-.rolar{margin-bottom:1em}table{border-collapse:collapse;width:100%;font-size:.84em;line-height:1.28}
+.rolar{margin-bottom:1em}table{border-collapse:collapse;width:100%;font-size:min(.84em,17px);line-height:1.28}
 th{text-align:left;color:var(--sombra);font-weight:400;font-style:italic;padding:.25em .4em .25em 0;border-bottom:1px solid var(--vinho)}
-td{padding:.35em .4em .35em 0;border-bottom:1px solid var(--fio);vertical-align:top;overflow-wrap:anywhere}td b{color:var(--vinho)}tr{break-inside:avoid}
+td{padding:.35em .4em .35em 0;border-bottom:1px solid var(--fio);vertical-align:top;overflow-wrap:break-word;hyphens:auto}td b{color:var(--vinho)}tr{break-inside:avoid}
 .fluxo .tree,.fluxo .tree ul{list-style:none;padding:0}.tree>li{margin-bottom:1em!important}.tree .q{font-weight:600;display:block;break-after:avoid;margin-bottom:.25em}.tree ul li{margin-bottom:.55em!important;break-inside:avoid}
 .st{font-style:italic;color:var(--ink2)}.tree .st{display:block;font-size:.86em}.st.ok,.tree .st.ok{color:var(--vinho)}.tree .st:not(.ok){color:var(--ink2)}
 .cit{color:var(--vinho);font-size:1.05em;break-inside:avoid;margin-bottom:1em}.cit p{margin-bottom:.2em}.cit footer{font-size:.84em;font-style:italic;color:var(--ink2)}
@@ -103,15 +103,34 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 .dobra{width:100px;background:linear-gradient(90deg,transparent,#ffffff26 45%,#0000000a 65%,#00000038)}
 .queda{width:46px;background:linear-gradient(90deg,#00000052,#0000001c 40%,transparent)}
 .borda{width:34px;background:linear-gradient(270deg,#0000003d,#00000012 45%,transparent);border-right:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+/* marca-texto */
+:root{--mk1:#F8DF8C;--mk2:#F4C3C6;--mk3:#CBE0B4}[data-tema=sepia]{--mk1:#F0CF6C;--mk2:#EDB5B1;--mk3:#BDD39E}[data-tema=escuro]{--mk1:#6b551b;--mk2:#74323f;--mk3:#3f5a34}
+mark{color:inherit;background:var(--mk1);-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}mark.c2,.cor.c2,.rs.c2{background:var(--mk2)}mark.c3,.cor.c3,.rs.c3{background:var(--mk3)}
+mark.nota{text-decoration:underline solid var(--sombra) 2px;text-underline-offset:.2em}.vinho mark{color:#1B1718}
+#livro{-webkit-touch-callout:none}.caneta #livro{cursor:text}
+.rs{position:fixed;background:var(--mk1);mix-blend-mode:multiply;pointer-events:none;z-index:1}[data-tema=escuro] .rs{mix-blend-mode:screen}
+.rs.acha{animation:some 2.2s forwards}@keyframes some{60%{opacity:1}to{opacity:0}}
+#barra{position:fixed;z-index:3;display:flex;align-items:center;background:var(--papel);color:var(--ink);border:1px solid var(--fio);border-radius:10px;box-shadow:0 6px 26px #0004;padding:3px 5px}#barra[hidden],#aviso[hidden]{display:none}
+#barra button{background:none;border:0;min-width:42px;height:44px;padding:0 9px;cursor:pointer;font-size:16px}#barra .bc{display:grid;place-items:center;padding:0}
+.cor{display:block;width:25px;height:25px;border-radius:50%;background:var(--mk1);border:1px solid #0002}[aria-pressed=true]>.cor{outline:2px solid var(--sombra);outline-offset:2px}
+#aviso{position:fixed;z-index:4;left:50%;bottom:62px;transform:translateX(-50%);background:#2b1f21;color:#F6E9E4;border-radius:8px;padding:9px 16px;font-size:16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px)}#aviso button{background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
+header{gap:2px}header button{display:grid;place-items:center;flex:none;min-width:44px;padding:0 6px}header svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header #onde{flex:1;text-align:center;min-width:0}#bm[aria-pressed=true] svg{fill:currentColor}#bc[aria-pressed=true]{background:var(--mk1);color:#1B1718;border-radius:9px}[data-tema=escuro] #bc[aria-pressed=true]{color:#fff}
+header button:not(#bc[aria-pressed=true]){color:inherit}
+.abas{display:flex;gap:18px;margin:0 44px 10px 0}.abas button{background:none;border:0;padding:4px 0 6px;font-size:21px;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}.abas [aria-pressed=true]{color:var(--vinho);font-weight:600;border-color:var(--sombra)}
+.ms{list-style:none;margin:0 0 14px;padding:0}.ms li{border-bottom:1px solid var(--fio);padding:10px 0}.ms a{display:block;text-decoration:none}.ms small{display:block;color:var(--ink2);font-size:15px;margin-top:3px}.ms q{quotes:none;box-shadow:inset 4px 0 var(--mk1);padding-left:12px;display:block}.ms .c2 q{box-shadow:inset 4px 0 var(--mk2)}.ms .c3 q{box-shadow:inset 4px 0 var(--mk3)}.ms i{display:block;padding-left:12px;margin-top:3px}.ms b{color:var(--vinho)}
+.bot{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.bot button{border:1px solid var(--fio);border-radius:6px;background:none;min-height:44px;padding:0 14px;cursor:pointer}.bot .forte{background:var(--capa);color:var(--claro);border-color:var(--capa)}
+dialog textarea,dialog input[type=search]{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--sombra);border-radius:6px;padding:9px 11px}dialog textarea{min-height:110px;resize:vertical}dialog .cz{color:var(--ink2);font-size:16px}
+.quebra td,.quebra th{overflow-wrap:anywhere}
 </style></head><body>
-<header><button id="bs" type="button">Sumário</button><span id="onde"></span><button id="ba" type="button" aria-label="Ajustes de leitura">Aa</button></header>
+<header><button id="bs" type="button" aria-label="Sumário e marcações" title="Sumário e marcações"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button id="bq" type="button" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button><span id="onde"></span><button id="bc" type="button" aria-pressed="false" aria-label="Marca-texto" title="Marca-texto"><svg viewBox="0 0 24 24"><path d="M9 15l-2 4h5l1.500-2M9 15l8-11 4 3-7.500 10z M3 22h18"/></svg></button><button id="bm" type="button" aria-pressed="false" aria-label="Marcar esta página" title="Marcar esta página"><svg viewBox="0 0 24 24"><path d="M7 3.500h10v17l-5-4-5 4z"/></svg></button><button id="ba" type="button" aria-label="Ajustes de leitura" title="Ajustes de leitura">Aa</button></header>
 <main id="livro"><div id="trilho">
-<div class="parte lisa" data-t="Capa"><section class="vinho capa">
+<div class="parte lisa" data-k="capa" data-t="Capa"><section class="vinho capa">
 <svg class="f" viewBox="0 0 529 794" aria-hidden="true"><circle cx="307.5" cy="265.4" r="2.4" fill="#F6E9E4"/><circle cx="403.7" cy="208.1" r="1.6" fill="#F6E9E4"/><circle cx="281.0" cy="97.1" r="1.05" fill="#C98F93"/><circle cx="401.1" cy="258.1" r="1.05" fill="#C98F93"/><circle cx="475.3" cy="147.7" r="0.75" fill="#C98F93"/><circle cx="463.0" cy="119.2" r="1.05" fill="#C98F93"/><circle cx="311.0" cy="108.1" r="1.05" fill="#C98F93"/><circle cx="283.3" cy="302.0" r="1.05" fill="#C98F93"/><circle cx="221.3" cy="239.9" r="0.75" fill="#C98F93"/><circle cx="433.0" cy="355.8" r="1.6" fill="#F6E9E4"/><circle cx="401.7" cy="421.3" r="1.6" fill="#F6E9E4"/><circle cx="465.7" cy="326.8" r="0.75" fill="#C98F93"/><circle cx="304.5" cy="180.2" r="0.75" fill="#C98F93"/><circle cx="210.8" cy="209.9" r="0.75" fill="#C98F93"/><circle cx="224.0" cy="156.8" r="0.75" fill="#C98F93"/><circle cx="493.0" cy="292.4" r="0.75" fill="#C98F93"/><circle cx="193.3" cy="312.9" r="2.4" fill="#F6E9E4"/><circle cx="253.0" cy="137.6" r="0.75" fill="#C98F93"/><circle cx="200.1" cy="160.8" r="0.75" fill="#C98F93"/><circle cx="509.6" cy="296.5" r="0.75" fill="#C98F93"/><circle cx="381.9" cy="212.4" r="0.75" fill="#C98F93"/><circle cx="234.9" cy="289.3" r="1.05" fill="#C98F93"/><circle cx="395.0" cy="240.9" r="1.05" fill="#C98F93"/><circle cx="225.6" cy="311.1" r="0.75" fill="#C98F93"/><circle cx="195.1" cy="410.8" r="1.05" fill="#C98F93"/><circle cx="459.5" cy="425.4" r="0.75" fill="#C98F93"/><circle cx="496.5" cy="227.2" r="0.75" fill="#C98F93"/><circle cx="410.3" cy="196.5" r="1.6" fill="#F6E9E4"/><circle cx="426.3" cy="93.0" r="1.6" fill="#F6E9E4"/><circle cx="421.5" cy="184.7" r="1.05" fill="#C98F93"/><circle cx="211.7" cy="263.7" r="0.75" fill="#C98F93"/><circle cx="347.5" cy="423.7" r="2.4" fill="#F6E9E4"/><circle cx="374.3" cy="331.7" r="1.05" fill="#C98F93"/><circle cx="388.3" cy="350.8" r="1.05" fill="#C98F93"/><circle cx="372.8" cy="202.0" r="1.05" fill="#C98F93"/><circle cx="281.3" cy="230.5" r="1.05" fill="#C98F93"/><circle cx="482.7" cy="186.7" r="1.6" fill="#F6E9E4"/><circle cx="356.8" cy="332.3" r="0.75" fill="#C98F93"/><circle cx="304.0" cy="253.1" r="0.75" fill="#C98F93"/><circle cx="362.6" cy="147.5" r="1.05" fill="#C98F93"/><circle cx="181.2" cy="184.0" r="1.05" fill="#C98F93"/><circle cx="341.1" cy="155.9" r="1.05" fill="#C98F93"/><circle cx="467.4" cy="259.8" r="0.75" fill="#C98F93"/><circle cx="452.6" cy="292.9" r="1.6" fill="#F6E9E4"/><circle cx="297.8" cy="296.5" r="0.75" fill="#C98F93"/><circle cx="455.7" cy="323.4" r="1.6" fill="#F6E9E4"/><circle cx="178.6" cy="208.3" r="0.75" fill="#C98F93"/><circle cx="457.6" cy="278.6" r="0.75" fill="#C98F93"/><circle cx="377.3" cy="120.2" r="0.75" fill="#C98F93"/><circle cx="329.8" cy="163.7" r="0.75" fill="#C98F93"/><circle cx="181.2" cy="165.0" r="1.05" fill="#C98F93"/><circle cx="436.1" cy="179.2" r="2.4" fill="#F6E9E4"/><circle cx="411.5" cy="170.0" r="1.05" fill="#C98F93"/><circle cx="342.4" cy="173.4" r="0.75" fill="#C98F93"/><circle cx="336.3" cy="105.4" r="1.05" fill="#C98F93"/><circle cx="439.7" cy="201.9" r="0.75" fill="#C98F93"/><circle cx="485.3" cy="157.3" r="0.75" fill="#C98F93"/><circle cx="482.9" cy="270.4" r="0.75" fill="#C98F93"/><circle cx="500.1" cy="247.9" r="1.6" fill="#F6E9E4"/><circle cx="255.7" cy="96.6" r="0.75" fill="#C98F93"/><circle cx="439.3" cy="106.8" r="1.05" fill="#C98F93"/><circle cx="346.0" cy="217.1" r="0.75" fill="#C98F93"/><circle cx="244.4" cy="98.5" r="1.6" fill="#F6E9E4"/><circle cx="453.8" cy="334.9" r="1.6" fill="#F6E9E4"/><circle cx="471.2" cy="101.3" r="0.75" fill="#C98F93"/><circle cx="287.9" cy="412.1" r="0.75" fill="#C98F93"/><circle cx="251.3" cy="220.5" r="0.75" fill="#C98F93"/><circle cx="256.0" cy="245.1" r="1.6" fill="#F6E9E4"/><circle cx="225.7" cy="204.8" r="0.75" fill="#C98F93"/><circle cx="417.0" cy="226.0" r="1.6" fill="#F6E9E4"/><circle cx="377.6" cy="261.2" r="1.05" fill="#C98F93"/><circle cx="318.4" cy="189.4" r="0.75" fill="#C98F93"/><circle cx="371.6" cy="304.0" r="0.75" fill="#C98F93"/><circle cx="503.9" cy="309.3" r="1.6" fill="#F6E9E4"/><circle cx="434.6" cy="139.3" r="1.6" fill="#F6E9E4"/><circle cx="386.1" cy="183.6" r="1.05" fill="#C98F93"/><circle cx="457.0" cy="169.3" r="0.75" fill="#C98F93"/><circle cx="325.5" cy="211.6" r="1.05" fill="#C98F93"/><circle cx="292.6" cy="274.7" r="0.75" fill="#C98F93"/><circle cx="239.8" cy="253.2" r="1.05" fill="#C98F93"/><circle cx="429.7" cy="437.6" r="0.75" fill="#C98F93"/><circle cx="422.7" cy="214.7" r="1.05" fill="#C98F93"/><circle cx="427.7" cy="119.1" r="1.6" fill="#F6E9E4"/><circle cx="473.7" cy="287.8" r="1.05" fill="#C98F93"/><circle cx="328.5" cy="234.5" r="0.75" fill="#C98F93"/><circle cx="433.0" cy="221.5" r="1.6" fill="#F6E9E4"/><circle cx="509.3" cy="275.6" r="1.05" fill="#C98F93"/><circle cx="339.9" cy="226.3" r="0.75" fill="#C98F93"/><circle cx="412.4" cy="272.7" r="0.75" fill="#C98F93"/><circle cx="496.3" cy="106.5" r="0.75" fill="#C98F93"/><circle cx="374.0" cy="402.7" r="1.05" fill="#C98F93"/><circle cx="244.8" cy="147.2" r="0.75" fill="#C98F93"/><circle cx="306.1" cy="166.6" r="1.05" fill="#C98F93"/><circle cx="329.0" cy="94.4" r="0.75" fill="#C98F93"/><circle cx="328.7" cy="407.8" r="0.75" fill="#C98F93"/><circle cx="190.8" cy="276.9" r="0.75" fill="#C98F93"/><circle cx="403.8" cy="144.8" r="0.75" fill="#C98F93"/><circle cx="458.4" cy="346.9" r="0.75" fill="#C98F93"/><circle cx="244.8" cy="379.9" r="1.05" fill="#C98F93"/><circle cx="376.0" cy="156.2" r="0.75" fill="#C98F93"/><circle cx="505.2" cy="221.1" r="1.6" fill="#F6E9E4"/><circle cx="226.8" cy="327.6" r="1.6" fill="#F6E9E4"/><circle cx="298.1" cy="317.9" r="0.75" fill="#C98F93"/><circle cx="286.5" cy="259.5" r="1.05" fill="#C98F93"/><circle cx="390.2" cy="93.4" r="2.4" fill="#F6E9E4"/><circle cx="364.0" cy="114.4" r="1.05" fill="#C98F93"/><circle cx="400.2" cy="99.1" r="0.75" fill="#C98F93"/><circle cx="505.9" cy="163.8" r="1.05" fill="#C98F93"/><circle cx="275.8" cy="250.5" r="0.75" fill="#C98F93"/><circle cx="361.0" cy="219.9" r="0.75" fill="#C98F93"/><circle cx="298.2" cy="195.9" r="1.05" fill="#C98F93"/><circle cx="265.2" cy="135.1" r="0.75" fill="#C98F93"/><circle cx="257.0" cy="169.4" r="0.75" fill="#C98F93"/><circle cx="436.2" cy="279.7" r="1.05" fill="#C98F93"/><circle cx="320.0" cy="178.6" r="1.05" fill="#C98F93"/><circle cx="242.1" cy="130.7" r="0.75" fill="#C98F93"/><circle cx="328.9" cy="193.5" r="0.75" fill="#C98F93"/><circle cx="317.8" cy="123.7" r="1.05" fill="#C98F93"/><circle cx="241.7" cy="207.8" r="1.05" fill="#C98F93"/><circle cx="420.0" cy="105.1" r="1.6" fill="#F6E9E4"/><circle cx="200.2" cy="434.0" r="0.75" fill="#C98F93"/><circle cx="310.5" cy="389.7" r="2.4" fill="#F6E9E4"/><circle cx="309.6" cy="346.3" r="0.75" fill="#C98F93"/><circle cx="272.4" cy="287.4" r="1.05" fill="#C98F93"/><circle cx="188.8" cy="327.3" r="1.05" fill="#C98F93"/><circle cx="391.7" cy="202.3" r="1.05" fill="#C98F93"/><circle cx="395.5" cy="177.6" r="1.05" fill="#C98F93"/><circle cx="350.9" cy="242.6" r="0.75" fill="#C98F93"/><circle cx="509.2" cy="354.4" r="1.6" fill="#F6E9E4"/><circle cx="387.2" cy="329.8" r="0.75" fill="#C98F93"/><circle cx="299.9" cy="94.4" r="2.4" fill="#F6E9E4"/><circle cx="351.7" cy="143.1" r="1.05" fill="#C98F93"/><circle cx="480.8" cy="92.0" r="1.6" fill="#F6E9E4"/><circle cx="251.5" cy="259.8" r="0.75" fill="#C98F93"/><circle cx="369.2" cy="231.6" r="0.75" fill="#C98F93"/><circle cx="239.5" cy="173.9" r="2.4" fill="#F6E9E4"/><circle cx="358.9" cy="89.4" r="0.75" fill="#C98F93"/><circle cx="302.8" cy="415.0" r="1.6" fill="#F6E9E4"/><circle cx="502.5" cy="135.7" r="1.6" fill="#F6E9E4"/><circle cx="199.8" cy="394.9" r="1.05" fill="#C98F93"/><circle cx="481.3" cy="384.8" r="0.75" fill="#C98F93"/><circle cx="277.1" cy="360.3" r="1.05" fill="#C98F93"/><circle cx="200.8" cy="225.0" r="1.05" fill="#C98F93"/><circle cx="266.8" cy="307.3" r="1.05" fill="#C98F93"/><circle cx="202.7" cy="198.2" r="0.75" fill="#C98F93"/><circle cx="387.6" cy="405.0" r="0.75" fill="#C98F93"/><circle cx="250.4" cy="185.1" r="0.75" fill="#C98F93"/><circle cx="313.8" cy="201.5" r="1.05" fill="#C98F93"/><circle cx="495.6" cy="369.7" r="0.75" fill="#C98F93"/><circle cx="294.6" cy="158.9" r="0.75" fill="#C98F93"/><circle cx="421.2" cy="250.5" r="0.75" fill="#C98F93"/><circle cx="376.7" cy="360.5" r="0.75" fill="#C98F93"/><circle cx="318.1" cy="376.4" r="1.05" fill="#C98F93"/><circle cx="334.9" cy="252.8" r="1.6" fill="#F6E9E4"/><circle cx="393.5" cy="289.2" r="1.05" fill="#C98F93"/><circle cx="398.2" cy="188.2" r="1.05" fill="#C98F93"/><circle cx="352.4" cy="298.5" r="0.75" fill="#C98F93"/><circle cx="364.0" cy="162.7" r="2.4" fill="#F6E9E4"/><circle cx="437.9" cy="401.7" r="0.75" fill="#C98F93"/><circle cx="434.4" cy="232.6" r="0.75" fill="#C98F93"/><circle cx="253.5" cy="115.9" r="1.05" fill="#C98F93"/><circle cx="502.2" cy="326.3" r="0.75" fill="#C98F93"/><circle cx="413.6" cy="339.5" r="1.05" fill="#C98F93"/><circle cx="262.9" cy="259.5" r="1.05" fill="#C98F93"/><circle cx="309.8" cy="149.9" r="0.75" fill="#C98F93"/><circle cx="475.4" cy="217.3" r="1.05" fill="#C98F93"/><circle cx="205.4" cy="360.5" r="0.75" fill="#C98F93"/><circle cx="418.7" cy="382.9" r="0.75" fill="#C98F93"/><circle cx="211.1" cy="299.1" r="1.05" fill="#C98F93"/><circle cx="375.8" cy="91.6" r="0.75" fill="#C98F93"/><circle cx="383.1" cy="275.5" r="2.4" fill="#F6E9E4"/><circle cx="280.2" cy="150.3" r="1.6" fill="#F6E9E4"/><circle cx="413.9" cy="371.2" r="1.05" fill="#C98F93"/><circle cx="513.4" cy="332.6" r="0.75" fill="#C98F93"/><circle cx="496.0" cy="352.7" r="0.75" fill="#C98F93"/><circle cx="354.8" cy="105.9" r="1.05" fill="#C98F93"/><circle cx="360.7" cy="349.2" r="0.75" fill="#C98F93"/><circle cx="321.8" cy="257.7" r="0.75" fill="#C98F93"/><circle cx="284.8" cy="183.2" r="1.05" fill="#C98F93"/><circle cx="503.6" cy="194.6" r="1.6" fill="#F6E9E4"/><circle cx="482.7" cy="134.5" r="1.6" fill="#F6E9E4"/><circle cx="283.4" cy="127.4" r="0.75" fill="#C98F93"/><circle cx="385.5" cy="112.1" r="0.75" fill="#C98F93"/><circle cx="294.0" cy="244.6" r="0.75" fill="#C98F93"/><circle cx="460.4" cy="198.3" r="0.75" fill="#C98F93"/><circle cx="491.3" cy="174.8" r="1.6" fill="#F6E9E4"/><circle cx="179.2" cy="272.1" r="1.05" fill="#C98F93"/><circle cx="357.5" cy="430.6" r="0.75" fill="#C98F93"/><circle cx="443.1" cy="336.3" r="1.6" fill="#F6E9E4"/><circle cx="220.7" cy="255.8" r="2.4" fill="#F6E9E4"/><circle cx="387.2" cy="366.6" r="1.05" fill="#C98F93"/><circle cx="279.0" cy="165.8" r="1.05" fill="#C98F93"/><circle cx="447.6" cy="177.3" r="0.75" fill="#C98F93"/><circle cx="351.2" cy="182.6" r="1.6" fill="#F6E9E4"/><circle cx="345.7" cy="125.7" r="2.4" fill="#F6E9E4"/><circle cx="510.9" cy="438.1" r="1.05" fill="#C98F93"/><circle cx="281.9" cy="340.2" r="0.75" fill="#C98F93"/><circle cx="250.8" cy="85.2" r="1.05" fill="#C98F93"/><circle cx="351.0" cy="398.5" r="0.75" fill="#C98F93"/></svg><p class="g" lang="grc" aria-hidden="true">λο<br>γί<br>ζε<br>ται</p>
 <p class="nome">Rafael Ferreira da Costa</p>
 <div class="b"><h1>Contado<br>por justo</h1><p>A salvação na confissão luterana,<br>conferida palavra por palavra<br>no texto bíblico</p></div>
 </section></div>
-<div class="parte fluxo" data-t="Como este livro lê"><section id="apresentacao">
+<div class="parte fluxo" data-k="apresentacao" data-t="Como este livro lê"><section id="apresentacao">
 <h2>Como este livro lê</h2>
 <p>Um livro de soteriologia luterana começa com um problema. A soteriologia é uma categoria, e a luterana é uma categoria com data: Augsburgo, 1530. A regra que governa estes estudos diz o contrário do que um livro assim costuma fazer: <strong>o argumento vem do texto para a categoria, nunca o contrário.</strong></p>
 <p>Há duas saídas fáceis. A primeira é escrever um manual luterano com versículos no rodapé. A segunda é escrever exegese e fingir que a confissão não está na sala. Este livro tenta uma terceira: deixar o texto falar primeiro, até o fim, e só então abrir a confissão ao lado dele e perguntar três coisas. O que ela leu bem? O que ela acrescentou? O que ela precisa explicar?</p>
@@ -126,7 +145,7 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 <h3>Para quem</h3>
 <p>Para duas pessoas que costumam ler o mesmo versículo. Uma pergunta com medo: será que o que eu tenho basta? A outra procura uma saída: então tanto faz o que eu faço? Uma resposta que serve só à primeira vira licença, e uma que serve só à segunda vira ameaça. O teste de cada capítulo é servir às duas.</p>
 <span class="fim"></span></section></div>
-<div class="parte fluxo" data-t="Plano da obra"><section id="plano">
+<div class="parte fluxo" data-k="plano" data-t="Plano da obra"><section id="plano">
 <h2>Plano da obra</h2>
 <p class="dek">Quatro partes, catorze capítulos. Cada um parte de uma passagem.</p>
 
@@ -152,11 +171,11 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 <div class="cap"><span class="n">13</span><div><b>Escolhidos.</b> Romanos 9 a 11<small>Por que a confissão luterana afirma a eleição para a salvação e recusa a simetria com a condenação.</small></div></div>
 <div class="cap"><span class="n">14</span><div><b>O último juízo.</b> Mateus 25:31-46<small>Um tribunal em que se fala de obras. O livro termina onde a tese é mais exigida.</small></div></div>
 <span class="fim"></span></section></div>
-<div class="parte lisa" data-t="5. A troca"><section class="vinho" id="cap5">
+<div class="parte lisa" data-k="cap5" data-t="5. A troca"><section class="vinho" id="cap5">
 <p class="g" lang="grc" aria-hidden="true">κα<br>ταλ<br>λα<br>γή</p>
 <div class="b"><p class="r">5 · 2 Coríntios 5:14-21</p><h2>A troca</h2><p>Deus não conta as transgressões, e faz pecado aquele que não conheceu pecado.</p></div>
 </section></div>
-<div class="parte fluxo" data-t="5. A troca" data-sub="1"><section>
+<div class="parte fluxo" data-k="cap5-texto" data-t="5. A troca" data-sub="1"><section>
 <h3><span class="num">1</span>O texto</h3>
 <p class="texto"><span class="vn">14</span>Pois o amor de Cristo nos domina, porque chegamos a esta conclusão: um morreu por todos; logo, todos morreram. <span class="vn">15</span>E morreu por todos para que os que vivem não vivam mais para si mesmos, mas para aquele que por eles morreu e ressuscitou. <span class="vn">16</span>Por isso, daqui em diante, não conhecemos ninguém segundo a carne. Mesmo que tenhamos conhecido Cristo segundo a carne, agora já não o conhecemos assim. <span class="vn">17</span>Por isso, se alguém está em Cristo: nova criação! As coisas antigas passaram; vejam, surgiram coisas novas. <span class="vn">18</span>E tudo isso vem de Deus, que nos <strong class="pal" role="button" tabindex="0" data-g="καταλλάξαντος">reconciliou</strong> consigo por meio de Cristo e nos deu o serviço da <strong class="pal" role="button" tabindex="0" data-g="καταλλαγῆς">reconciliação</strong>: <span class="vn">19</span>em Cristo, Deus estava <strong class="pal" role="button" tabindex="0" data-g="καταλλάσσων">reconciliando</strong> o mundo consigo, não <strong class="pal" role="button" tabindex="0" data-g="λογιζόμενος">contando</strong> contra eles as suas transgressões, e pôs em nós a palavra da <strong class="pal" role="button" tabindex="0" data-g="καταλλαγῆς">reconciliação</strong>. <span class="vn">20</span>Somos, então, embaixadores por Cristo, como se Deus fizesse o apelo por meio de nós. Pedimos por Cristo: <strong class="pal" role="button" tabindex="0" data-g="καταλλάγητε">reconciliem-se</strong> com Deus. <span class="vn">21</span>Aquele que não conheceu pecado, ele o fez pecado por nós, para que nós nos tornássemos justiça de Deus nele.</p>
 <p class="grego" lang="grc">¹⁹ ὡς ὅτι θεὸς ἦν ἐν Χριστῷ <span class="pal" lang="grc" role="button" tabindex="0" data-g="κόσμον">κόσμον</span> <span class="pal" lang="grc" role="button" tabindex="0" data-g="καταλλάσσων">καταλλάσσων</span> ἑαυτῷ, μὴ <span class="pal" lang="grc" role="button" tabindex="0" data-g="λογιζόμενος">λογιζόμενος</span> αὐτοῖς τὰ <span class="pal" lang="grc" role="button" tabindex="0" data-g="παραπτώματα">παραπτώματα</span> αὐτῶν [...] ²¹ τὸν μὴ γνόντα <span class="pal" lang="grc" role="button" tabindex="0" data-g="ἁμαρτίαν">ἁμαρτίαν</span> ὑπὲρ ἡμῶν <span class="pal" lang="grc" role="button" tabindex="0" data-g="ἁμαρτίαν">ἁμαρτίαν</span> ἐποίησεν, ἵνα ἡμεῖς <span class="pal" lang="grc" role="button" tabindex="0" data-g="γενώμεθα">γενώμεθα</span> <span class="pal" lang="grc" role="button" tabindex="0" data-g="δικαιοσύνη">δικαιοσύνη</span> θεοῦ ἐν αὐτῷ</p>
@@ -273,11 +292,11 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 <li id="m6">O alvo é Andreas Osiander, nome citado de memória. <a href="#s6">↩</a></li>
 </ol>
 <span class="fim"></span></section></div>
-<div class="parte lisa" data-t="6. O Deus que declara justo o ímpio"><section class="vinho" id="cap6">
+<div class="parte lisa" data-k="cap6" data-t="6. O Deus que declara justo o ímpio"><section class="vinho" id="cap6">
 <p class="g" lang="grc" aria-hidden="true">τὸν<br>ἀ<br>σε<br>βῆ</p>
 <div class="b"><p class="r">6 · Romanos 4:1-8</p><h2>O Deus que declara justo o ímpio</h2><p>Paulo descreve Deus fazendo, com as mesmas palavras, o que a lei proíbe ao juiz.</p></div>
 </section></div>
-<div class="parte fluxo" data-t="6. O Deus que declara justo o ímpio" data-sub="1"><section>
+<div class="parte fluxo" data-k="cap6-texto" data-t="6. O Deus que declara justo o ímpio" data-sub="1"><section>
 <h3><span class="num">1</span>O texto</h3>
 <p class="texto"><span class="vn">1</span>O que diremos, então, que encontrou Abraão, nosso antepassado segundo a carne? <span class="vn">2</span>Porque, se Abraão foi declarado justo por obras, tem do que se orgulhar; mas não diante de Deus. <span class="vn">3</span>Pois o que diz a Escritura? "Abraão confiou em Deus, e isso lhe foi <strong class="pal" role="button" tabindex="0" data-g="ἐλογίσθη">contado</strong> como justiça." <span class="vn">4</span>Ora, para quem trabalha, o salário não é <strong class="pal" role="button" tabindex="0" data-g="λογίζεται">contado</strong> como favor, e sim como dívida. <span class="vn">5</span>Mas para quem não trabalha, e confia naquele que declara justo o ímpio, a sua confiança é <strong class="pal" role="button" tabindex="0" data-g="λογίζεται">contada</strong> como justiça. <span class="vn">6</span>É assim que também Davi fala da felicidade de quem Deus <strong class="pal" role="button" tabindex="0" data-g="λογίζεται">conta</strong> como justo sem obras: <span class="vn">7</span>"Felizes aqueles cujas transgressões foram perdoadas e cujos pecados foram cobertos. <span class="vn">8</span>Feliz o homem cujo pecado o Senhor jamais <strong class="pal" role="button" tabindex="0" data-g="λογίσηται">contará</strong>."</p>
 <p class="grego" lang="grc">⁴ τῷ δὲ <span class="pal" lang="grc" role="button" tabindex="0" data-g="ἐργαζομένῳ">ἐργαζομένῳ</span> ὁ μισθὸς οὐ <span class="pal" lang="grc" role="button" tabindex="0" data-g="λογίζεται">λογίζεται</span> κατὰ <span class="pal" lang="grc" role="button" tabindex="0" data-g="χάριν">χάριν</span> ἀλλὰ κατὰ <span class="pal" lang="grc" role="button" tabindex="0" data-g="ὀφείλημα">ὀφείλημα</span>· ⁵ τῷ δὲ μὴ <span class="pal" lang="grc" role="button" tabindex="0" data-g="ἐργαζομένῳ">ἐργαζομένῳ</span>, <span class="pal" lang="grc" role="button" tabindex="0" data-g="πιστεύοντι">πιστεύοντι</span> δὲ ἐπὶ τὸν <span class="pal" lang="grc" role="button" tabindex="0" data-g="δικαιοῦντα">δικαιοῦντα</span> τὸν <span class="pal" lang="grc" role="button" tabindex="0" data-g="ἀσεβῆ">ἀσεβῆ</span>, <span class="pal" lang="grc" role="button" tabindex="0" data-g="λογίζεται">λογίζεται</span> ἡ <span class="pal" lang="grc" role="button" tabindex="0" data-g="πίστις">πίστις</span> αὐτοῦ εἰς <span class="pal" lang="grc" role="button" tabindex="0" data-g="δικαιοσύνην">δικαιοσύνην</span></p>
@@ -385,7 +404,7 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 <li id="n6">Numeração contínua do artigo IV. Na edição consultada (bookofconcord.org), os mesmos parágrafos começam em 123, numa seção à parte. A correspondência está a conferir. <a href="#r6">↩</a></li>
 </ol>
 <span class="fim"></span></section></div>
-<div class="parte fluxo" data-t="Fontes deste protótipo"><section id="fontes">
+<div class="parte fluxo" data-k="fontes" data-t="Fontes deste protótipo"><section id="fontes">
 <h2>Fontes deste protótipo</h2>
 <h3>Conferidas</h3>
 <ul>
@@ -411,6 +430,7 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 <span class="fim"></span></section></div>
 </div></main>
 <div id="pe"><span id="pc"></span><input id="faixa" type="range" min="1" max="1" value="1" aria-label="Página"><span id="pg"></span></div>
+<div id="barra" role="toolbar" aria-label="Marcação" hidden></div><div id="aviso" role="status" hidden></div>
 <dialog aria-label="Detalhe"><button id="fecha" type="button" aria-label="Fechar">×</button><div id="corpo"></div></dialog>
 <script type="application/json" id="gloss">{"lemas": {"λογίζομαι": {"t": "contar, creditar, considerar", "s": "Vai do lançamento numa conta até o juízo sobre alguém. É o verbo da capa e o fio que liga os capítulos 5 e 6.", "o": "Romanos 4, onze vezes; 2 Coríntios 5:19"}, "καταλλάσσω": {"t": "reconciliar", "s": "Desfazer uma inimizade. Em Paulo, quem reconcilia é Deus, e nós somos os reconciliados.", "o": "2 Coríntios 5:18-20; Romanos 5:10; 1 Coríntios 7:11"}, "καταλλαγή": {"t": "reconciliação", "s": "O substantivo de \"reconciliar\".", "o": "2 Coríntios 5:18-19; Romanos 5:11; 11:15"}, "ἀποκαταλλάσσω": {"t": "reconciliar", "s": "Forma composta e reforçada de \"reconciliar\".", "o": "Efésios 2:16; Colossenses 1:20, 22"}, "ἀλλάσσω": {"t": "trocar, mudar", "s": "Verbo sobre o qual \"reconciliar\" é formado. Origem de palavra não é sentido.", "o": ""}, "ἁμαρτία": {"t": "pecado", "s": "Em 2 Coríntios 5:21 aparece duas vezes na mesma frase. Na Septuaginta também pode nomear a oferta pelo pecado.", "o": "2 Coríntios 5:21; Romanos 8:3"}, "γίνομαι": {"t": "tornar-se, vir a ser", "s": "Paulo tinha à mão o verbo \"contar\" e escreveu este.", "o": "2 Coríntios 5:21"}, "ὑπέρ": {"t": "por: em favor de, no lugar de", "s": "Os dois sentidos são possíveis. O contexto decide.", "o": "2 Coríntios 5:14-21, seis vezes"}, "δικαιόω": {"t": "declarar justo", "s": "Verbo de tribunal. Com \"o ímpio\" como objeto, a Septuaginta o usa para o juiz corrupto.", "o": "Romanos 4:5; Êxodo 23:7"}, "δικαιοσύνη": {"t": "justiça", "s": "Em 2 Coríntios 5:21 é \"justiça de Deus\". Em Romanos 4 é aquilo como que a fé é contada.", "o": "Romanos 4:3, 5; 2 Coríntios 5:21"}, "ἀσεβής": {"t": "ímpio", "s": "Não é o fraco nem o que tropeçou. É quem não honra a Deus.", "o": "Romanos 4:5; 5:6"}, "πιστεύω": {"t": "confiar, crer", "s": "Da mesma raiz de \"confiança\", πίστις.", "o": "Romanos 4:3, 5"}, "πίστις": {"t": "confiança, fé", "s": "O que a define é a pessoa em quem ela se apoia.", "o": "Romanos 4:5"}, "ἐπί": {"t": "sobre", "s": "Com o verbo \"confiar\", dá a ideia de apoiar-se sobre alguém.", "o": "Romanos 4:5"}, "μισθός": {"t": "salário, paga", "s": "Puxa o versículo para a contabilidade.", "o": "Romanos 4:4"}, "ὀφείλημα": {"t": "dívida, o que se deve", "s": "O contrário de favor, no versículo.", "o": "Romanos 4:4"}, "χάρις": {"t": "favor, graça", "s": "Em Romanos 4:4, o oposto do que se deve.", "o": "Romanos 4:4"}, "παράπτωμα": {"t": "transgressão", "s": "O que Deus não conta contra o mundo.", "o": "2 Coríntios 5:19"}, "κόσμος": {"t": "mundo", "s": "Sem artigo no grego, e logo retomado no plural: \"contra eles\".", "o": "2 Coríntios 5:19"}, "ἐργάζομαι": {"t": "trabalhar", "s": "No versículo 5, fica em oposição a \"confiar\".", "o": "Romanos 4:4-5"}}, "formas": {"λογίζεται": {"l": "λογίζομαι", "p": "Presente, 3ª pessoa do singular, com sentido passivo: \"é contado\""}, "ἐλογίσθη": {"l": "λογίζομαι", "p": "Aoristo passivo, 3ª pessoa do singular: \"foi contado\""}, "λογίσηται": {"l": "λογίζομαι", "p": "Aoristo médio do subjuntivo, 3ª pessoa do singular. Com dupla negação: \"jamais contará\""}, "λογιζόμενος": {"l": "λογίζομαι", "p": "Particípio presente médio, nominativo: \"contando\""}, "καταλλάσσων": {"l": "καταλλάσσω", "p": "Particípio presente ativo, nominativo: \"reconciliando\""}, "καταλλάξαντος": {"l": "καταλλάσσω", "p": "Particípio aoristo ativo, genitivo: \"que reconciliou\""}, "καταλλάγητε": {"l": "καταλλάσσω", "p": "Imperativo aoristo passivo, 2ª pessoa do plural: \"reconciliem-se\", \"sejam reconciliados\""}, "καταλλαγῆς": {"l": "καταλλαγή", "p": "Genitivo singular: \"da reconciliação\""}, "ἁμαρτίαν": {"l": "ἁμαρτία", "p": "Acusativo singular"}, "γενώμεθα": {"l": "γίνομαι", "p": "Aoristo médio do subjuntivo, 1ª pessoa do plural: \"nos tornássemos\""}, "δικαιοῦντα": {"l": "δικαιόω", "p": "Particípio presente ativo, acusativo: \"aquele que declara justo\""}, "δικαιώσεις": {"l": "δικαιόω", "p": "Futuro ativo, 2ª pessoa do singular: \"declararás justo\""}, "δικαιοσύνην": {"l": "δικαιοσύνη", "p": "Acusativo singular"}, "ἀσεβῆ": {"l": "ἀσεβής", "p": "Acusativo singular"}, "πιστεύοντι": {"l": "πιστεύω", "p": "Particípio presente ativo, dativo: \"para quem confia\""}, "ἐργαζομένῳ": {"l": "ἐργάζομαι", "p": "Particípio presente médio, dativo: \"para quem trabalha\""}, "χάριν": {"l": "χάρις", "p": "Acusativo singular"}, "παραπτώματα": {"l": "παράπτωμα", "p": "Acusativo plural"}, "κόσμον": {"l": "κόσμος", "p": "Acusativo singular"}}}</script><script>(()=>{
 const $=s=>document.querySelector(s),R=document.documentElement,livro=$('#livro'),trilho=$('#trilho'),dlg=$('dialog'),corpo=$('#corpo');
@@ -418,8 +438,8 @@ const partes=[...document.querySelectorAll('#trilho>.parte')],GL=JSON.parse($('#
 let W,H,cols,ini=[],total=1,pag=0,ancora=null;
 const mem=(()=>{try{return JSON.parse(localStorage.contadoPorJusto||'{}')}catch{return{}}})();
 mem.f=mem.f||(innerWidth<600?18:19);mem.tema=mem.tema||'claro';
-const guarda=()=>{try{localStorage.contadoPorJusto=JSON.stringify(mem)}catch{}};
-const blocos=partes.map(p=>[...p.querySelectorAll('p,h2,h3,h4,li,tr,.cruz,.cap')]);
+mem.marcas=mem.marcas||[];mem.fitas=mem.fitas||[];mem.cor=mem.cor||1;
+const guarda=()=>{try{localStorage.contadoPorJusto=JSON.stringify(mem);return true}catch{return false}};
 
 function monta(){
   W=innerWidth;H=innerHeight;const f=mem.f;
@@ -429,6 +449,11 @@ function monta(){
   const m=util>=27.5*f;st.setProperty('--mpx',7.6*f+'px');
   R.classList.toggle('margem',m);R.classList.toggle('dupla',cols==2);R.classList.toggle('larga',W>=700);
   R.dataset.tema=mem.tema;
+  for(const x of trilho.querySelectorAll('.rolar')){ // tabela larga encolhe até caber; só no limite quebra palavra
+    const tb=x.firstElementChild;tb.style.fontSize='';tb.classList.remove('quebra');let z=parseFloat(getComputedStyle(tb).fontSize);
+    while(tb.offsetWidth>x.clientWidth+1&&z>11.5){z-=.5;tb.style.fontSize=z+'px'}
+    if(tb.offsetWidth>x.clientWidth+1)tb.classList.add('quebra');
+  }
   let t=0;
   partes.forEach((p,i)=>{
     ini[i]=t;let n=1;
@@ -443,36 +468,78 @@ function paginaDe(el){
   const r=el.getClientRects()[0]||el.getBoundingClientRect();
   return ini[p]+Math.max(0,Math.floor((r.left+1-partes[p].getBoundingClientRect().left)/W));
 }
-function marca(){ // primeiro bloco da página, para voltar ao mesmo ponto se a letra mudar
-  const i=parteDe(pag),x=partes[i].getBoundingClientRect().left+(pag-ini[i])*W;
-  let b=blocos[i].findIndex(e=>[...e.getClientRects()].some(r=>r.width&&r.left>=x-1&&r.left<x+W));
-  ancora={p:i,b:Math.max(0,b)};
-  const e=blocos[i][ancora.b],r=e&&e.getClientRects();ancora.k=0;
-  if(r&&r.length>1){const j=[...r].findIndex(q=>q.left>=x-1);ancora.k=j>0?j/r.length:0}
-  mem.pos=ancora;guarda();
+
+/* texto de cada parte como uma linha só: marcações, marcadores e busca guardam posições nela */
+const idx=[],parteK=k=>partes.findIndex(p=>p.dataset.k===k);
+function indice(i){
+  if(idx[i])return idx[i];
+  const n=[],w=document.createTreeWalker(partes[i],4,{acceptNode:t=>t.parentElement.closest('svg')?2:1});let t,o=0,s='';
+  while(t=w.nextNode()){n.push({t,o});o+=t.data.length;s+=t.data}
+  return idx[i]={n,s};
 }
+const pedacos=(i,s,e)=>indice(i).n.filter(x=>x.o<e&&x.o+x.t.data.length>s).map(x=>({t:x.t,a:Math.max(0,s-x.o),b:Math.min(x.t.data.length,e-x.o)}));
+function rets(i,s,e){const o=[];for(const p of pedacos(i,s,e)){if(!p.t.data.slice(p.a,p.b).trim())continue;const g=document.createRange();g.setStart(p.t,p.a);g.setEnd(p.t,p.b);for(const r of g.getClientRects())if(r.width>.5)o.push(r)}return o}
+function paginaOff(i,o){
+  const S=indice(i).s;let q=Math.max(0,Math.min(o,S.length-1));
+  for(let k=0;k<400&&q<S.length;k++,q++){if(/\s/.test(S[q]))continue;const r=rets(i,q,q+1)[0];if(r)return ini[i]+Math.max(0,Math.floor((r.left+1-partes[i].getBoundingClientRect().left)/W))}
+  return ini[i]+(o>0&&i+1<partes.length?ini[i+1]-ini[i]-1:0);
+}
+function inicioDe(n){ // primeira letra da página n
+  const i=parteDe(n);if(n===ini[i])return{i,o:0};let a=0,b=indice(i).s.length;
+  while(a<b){const m=(a+b)>>1;if(paginaOff(i,m)<n)a=m+1;else b=m}return{i,o:a};
+}
+function marca(){const{i,o}=inicioDe(pag);ancora=mem.pos={k:partes[i].dataset.k,o};guarda()}
 function volta(){
-  const a=ancora;if(!a||!partes[a.p])return 0;const e=blocos[a.p][a.b];if(!e)return ini[a.p];
-  const r=e.getClientRects(),q=r[Math.min(r.length-1,Math.round(a.k*r.length))]||e.getBoundingClientRect();
-  return ini[a.p]+Math.max(0,Math.floor((q.left+1-partes[a.p].getBoundingClientRect().left)/W));
+  const a=ancora;if(!a)return 0;if(typeof a.o!=='number')return ini[a.p]||0;
+  const i=parteK(a.k);return i<0?0:paginaOff(i,a.o);
 }
 function pinta(anima,dx=0){trilho.classList.toggle('anda',!!anima);trilho.style.transform=`translate3d(${-pag*W+dx}px,0,0)`}
 function vai(n,anima=true,salva=true){
-  termina();
+  termina();fecha();
   pag=Math.max(0,Math.min(total-1,n));pinta(anima);
   const i=parteDe(pag),pc=total>1?Math.round(pag/(total-1)*100):100,fx=$('#faixa');
   document.body.classList.toggle('em-capa',partes[i].classList.contains('lisa'));
   $('#onde').textContent=i?partes[i].dataset.t:'';$('#pc').textContent=pc+'%';$('#pg').textContent=(pag+1)+' de '+total;
   fx.value=pag+1;fx.style.setProperty('--pc',pc+'%');fx.setAttribute('aria-valuetext',`página ${pag+1} de ${total}`);
-  if(salva)marca();
+  if(salva)marca();fita();
 }
-function refaz(){termina();monta();vai(volta(),false,false)}
+function refaz(){termina();fecha();monta();vai(volta(),false,false)}
+
+/* som de papel, feito na hora: ruído com um envelope, estalos finos das fibras e o pouso da folha */
+let ac=null,tocando=null;const folhas={};
+function papel(ctx,tipo,v){
+  const sr=ctx.sampleRate,vira=tipo==='vira',T=vira?.46:.17,n=Math.floor(sr*T),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
+  let g=0,lp=0,hp=0,ant=0,q=0;const pico=vira?.40+.05*v:.35;
+  for(let i=0;i<n;i++){
+    const t=i/n,ru=Math.random()*2-1,sobe=Math.min(1,t/pico),desce=Math.min(1,(1-t)/(1-pico)),env=Math.pow(sobe,1.6)*Math.pow(desce,2.2);
+    if(Math.random()<(vira?.0035:.006)*env+.0002)g=.5+Math.random()*.8;g*=.986;
+    const c=(vira?.07+.42*env:.03+.12*env); // o roçar fica mais claro no meio do gesto
+    lp+=c*(ru-lp);hp=.93*(hp+lp-ant);ant=lp;
+    let x=hp*env*.95+ru*g*env*.30;
+    if(vira&&t>.74){const u=(t-.74)/.26;q+=.045*(ru-q);x+=q*Math.exp(-u*9)*Math.min(1,u*30)*.9}
+    d[i]=x*Math.min(1,(n-i)/(sr*.02));
+  }
+  let m=0;for(const x of d)m=Math.max(m,Math.abs(x));for(let i=0;i<n;i++)d[i]*=(vira?.30:.13)/m;return b;
+}
+function som(tipo){
+  if(mem.som===false)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  try{
+    ac=ac||new C();if(ac.state!=='running')ac.resume();
+    const f=folhas[tipo]=folhas[tipo]||[0,1,2].map(v=>papel(ac,tipo,v)),o=ac.createBufferSource(),g=ac.createGain();
+    if(tocando)try{tocando.stop()}catch{}
+    o.buffer=f[Math.floor(Math.random()*3)];o.playbackRate.value=.92+Math.random()*.16;g.gain.value=.9;o.connect(g).connect(ac.destination);o.start();tocando=o;
+  }catch{}
+}
+
+// o navegador só libera som depois de um toque
+const destrava=()=>{if(mem.som===false)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{ac=ac||new C();if(ac.state!=='running')ac.resume()}catch{}};
+for(const t of['touchend','pointerup','keydown'])addEventListener(t,destrava,{capture:true,passive:true});
 
 /* virada de folha: e = borda da folha, f = linha da dobra. À esquerda de f está a folha de cima; entre e e f, o verso; à direita, a de baixo */
 let virada=null;
 const calmo=matchMedia('(prefers-reduced-motion:reduce)');
 function vista(n){
-  const i=parteDe(n),d=document.createElement('div'),c=partes[i].cloneNode(true);d.className='vista'+(c.classList.contains('lisa')?' escura':'');
+  const i=parteDe(n),d=document.createElement('div'),c=partes[i].cloneNode(true);d.className='vista'+(c.classList.contains('lisa')?' escura':'');c.querySelectorAll('[tabindex]').forEach(x=>x.removeAttribute('tabindex'));
   c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.style.transform=`translateX(${-(n-ini[i])*W}px)`;d.append(c);return d;
 }
 function comeca(de,para){
@@ -500,24 +567,24 @@ function corre(v,alvo){
 function termina(){if(!virada)return;cancelAnimationFrame(virada.raf);virada.el.remove();virada=null;pinta(false)}
 function vira(n){
   n=Math.max(0,Math.min(total-1,n));if(n===pag)return;if(calmo.matches)return vai(n,false);
-  const de=pag;vai(n,false);const v=comeca(de,n);corre(v,v.frente?v.fim:W);
+  const de=pag;vai(n,false);const v=comeca(de,n);som('vira');corre(v,v.frente?v.fim:W);
 }
 function conclui(v){ // o dedo soltou: a página passa a ser a nova, sem desmontar a folha
-  virada=null;vai(v.para,false);virada=v;assenta(v);corre(v,v.frente?v.fim:W);
+  virada=null;vai(v.para,false);virada=v;som('vira');assenta(v);corre(v,v.frente?v.fim:W);
 }
 const passa=d=>vira(pag+d);
 
 /* folha: notas, palavras, sumário, ajustes */
 function abre(html,lado){corpo.innerHTML=html;dlg.classList.toggle('lado',!!lado);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='fecha')dlg.close();
-  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();dlg.close();const el=document.getElementById(a.hash.slice(1));if(el)vira(paginaDe(el))}});
+  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();dlg.close();if(a.dataset.ir){const[i,o,z]=a.dataset.ir.split(':').map(Number);vira(paginaOff(i,o));if(z)setTimeout(()=>acende(i,o,z),calmo.matches?0:620);return}const el=document.getElementById(a.hash.slice(1));if(el)vira(paginaDe(el))}});
 function nota(a){const li=document.getElementById(a.hash.slice(1));if(!li)return;const c=li.cloneNode(true);c.querySelectorAll('a').forEach(x=>x.remove());abre(`<h2>Nota ${a.textContent}</h2><p>${c.innerHTML}</p>`)}
-function palavra(el){
+function palavra(el,mk){
   const fo=el.dataset.g,x=GL.formas[fo]||{},l=GL.lemas[x.l||fo];if(!l)return;
-  abre(`<h2><span lang="grc">${fo}</span><small>${l.t}</small></h2>`+(x.p?`<p>${x.p}. Forma de <span lang="grc">${x.l}</span>.</p>`:'')+`<p>${l.s}</p>`+(l.o?`<p><i>Onde ver:</i> ${l.o}</p>`:''));
+  abre(`<h2><span lang="grc">${fo}</span><small>${l.t}</small></h2>`+(x.p?`<p>${x.p}. Forma de <span lang="grc">${x.l}</span>.</p>`:'')+`<p>${l.s}</p>`+(l.o?`<p><i>Onde ver:</i> ${l.o}</p>`:'')+(mk?`<div class="bot"><button data-a="edita" data-i="${mk.dataset.m}">Editar marcação</button></div>`:''));
 }
 function sumario(){
-  const i=parteDe(pag);let h='<h2>Sumário</h2><ul class="sum">';
+  const i=parteDe(pag);let h=abas(1)+'<ul class="sum">';
   partes.forEach((p,k)=>{
     if(p.dataset.sub){const hs=[...p.querySelectorAll('h3')];let at=-1;hs.forEach((x,j)=>{if(k===i&&paginaDe(x)<=pag)at=j});
       hs.forEach((x,j)=>{x.id=x.id||`s${k}-${j}`;const n=x.querySelector('.num');h+=`<li class="s${j===at?' aqui':''}"><a href="#${x.id}">${n?x.textContent.slice(n.textContent.length):x.textContent}<span>${paginaDe(x)+1}</span></a></li>`})}
@@ -528,56 +595,196 @@ function sumario(){
 function ajustes(){
   abre(`<h2>Leitura</h2><div class="aj">Tamanho da letra<div><button data-f="-1" aria-label="Diminuir letra">A−</button><span id="tf">${mem.f}</span><button data-f="1" aria-label="Aumentar letra">A+</button></div></div>
   <div class="aj">Fundo<div>${[['claro','Claro'],['sepia','Sépia'],['escuro','Escuro']].map(([t,n])=>`<button data-t="${t}" aria-pressed="${mem.tema===t}">${n}</button>`).join('')}</div></div>
-  <p style="margin-top:14px;color:var(--ink2)">Toque nas bordas ou deslize para virar a página. Toque no meio para esconder as barras. Palavras com pontinhos e números de nota se abrem com um toque.</p>`);
+  <div class="aj">Som da página<div><button data-som aria-pressed="${mem.som!==false}">${mem.som===false?'Desligado':'Ligado'}</button></div></div>
+  <p style="margin-top:14px;color:var(--ink2)">Toque nas bordas ou deslize para virar a página. Toque no meio para esconder as barras. Palavras com pontinhos e números de nota se abrem com um toque.</p><p style="color:var(--ink2)">Para marcar, segure o dedo numa palavra e deslize. Com a caneta ligada, basta deslizar.</p>`);
 }
-corpo.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+corpo.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return acao(b);
   if(b.dataset.f){mem.f=Math.max(14,Math.min(30,mem.f+ +b.dataset.f));$('#tf').textContent=mem.f}
   if(b.dataset.t){mem.tema=b.dataset.t;corpo.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if('som'in b.dataset){mem.som=mem.som===false;b.setAttribute('aria-pressed',mem.som);b.textContent=mem.som?'Ligado':'Desligado';guarda();if(mem.som)som('vira');return}
   guarda();refaz()});
 $('#bs').onclick=sumario;$('#ba').onclick=ajustes;$('#faixa').oninput=e=>vai(+e.target.value-1,false);
 
-/* virar a página */
-let x0=null,y0,t0,dx=0,arrastou=false;
-livro.addEventListener('pointerdown',e=>{arrastou=false;if(e.pointerType==='mouse'||!e.isPrimary){x0=null;return}x0=e.clientX;y0=e.clientY;t0=e.timeStamp;dx=0});
+
+/* avisos */
+const aviso=$('#aviso'),barra=$('#barra'),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let at;
+function diz(t,bt,f){aviso.textContent=t;if(bt){const b=document.createElement('button');b.textContent=bt;b.onclick=()=>{aviso.hidden=true;f()};aviso.append(b)}aviso.hidden=false;clearTimeout(at);at=setTimeout(()=>aviso.hidden=true,bt?6000:2200)}
+const grava=()=>{if(!guarda())diz('O navegador não deixou guardar neste aparelho')};
+async function copia(t){try{await navigator.clipboard.writeText(t);diz('Copiado')}catch{const x=document.createElement('textarea');x.value=t;(dlg.open?dlg:document.body).append(x);x.select();const ok=document.execCommand('copy');x.remove();diz(ok?'Copiado':'Não consegui copiar')}}
+
+/* marca-texto */
+let caneta=false,marcando=null;
+const letra=/[\p{L}\p{M}\p{N}'’-]/u;
+function caret(x,y){
+  let n,o;if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);if(!c)return null;n=c.offsetNode;o=c.offset}else{const c=document.caretRangeFromPoint(x,y);if(!c)return null;n=c.startContainer;o=c.startOffset}
+  if(n.nodeType!==3)return null;const i=partes.findIndex(p=>p.contains(n));if(i<0)return null;const q=indice(i).n.find(z=>z.t===n);return q?{i,o:q.o+o}:null;
+}
+function palavraEm(i,o){const S=indice(i).s;let a=o,b=o;while(a>0&&letra.test(S[a-1]))a--;while(b<S.length&&letra.test(S[b]))b++;return[a,b]}
+function rascunha(L,cls=''){document.querySelectorAll('.rs').forEach(x=>x.remove());for(const r of L){const d=document.createElement('div');d.className='rs c'+mem.cor+cls;d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;livro.append(d)}}
+function acende(i,s,e){rascunha(rets(i,s,e),' acha');setTimeout(()=>document.querySelectorAll('.acha').forEach(x=>x.remove()),2300)}
+function pega(x,y){
+  const c=caret(x,y);if(!c||partes[c.i].classList.contains('lisa'))return false;const[a,b]=palavraEm(c.i,c.o);
+  if(b<=a||!rets(c.i,a,b).some(r=>x>r.left-22&&x<r.right+22&&y>r.top-16&&y<r.bottom+16))return false;
+  marcando={i:c.i,a,b,s:a,e:b};rascunha(rets(c.i,a,b));return true;
+}
+function segue(x,y){
+  const m=marcando,c=caret(x,y);if(!c||c.i!==m.i)return;const[a,b]=palavraEm(c.i,c.o);if(paginaOff(c.i,a)!==pag)return;
+  const s=Math.min(m.a,a),e=Math.max(m.b,b);if(s!==m.s||e!==m.e){m.s=s;m.e=e;rascunha(rets(m.i,s,e))}
+}
+function solta2(){const m=marcando;marcando=null;const x=cria(m.i,m.s,m.e);if(x&&!caneta)mostra(rets(m.i,x.s,x.e),x);else fecha()}
+function cita(i,s,e,cru){ // texto para ler e copiar: sem números de nota e de versículo
+  let t='',ant=null;for(const p of pedacos(i,s,e)){const el=p.t.parentElement;if(el.closest('sup,.vn'))continue;const b=el.closest('p,li,h2,h3,h4,td,th,small,footer,.st,.nv,.num,.mg');if(ant&&b!==ant)t+=' ';ant=b;t+=p.t.data.slice(p.a,p.b)}
+  t=t.replace(/\s+/g,' ');return cru?t:t.trim();
+}
+function cria(i,s,e,c=mem.cor){
+  const S=indice(i).s,k=partes[i].dataset.k;while(s<e&&/\s/.test(S[s]))s++;while(e>s&&/\s/.test(S[e-1]))e--;if(e<=s)return null;
+  let n='';mem.marcas=mem.marcas.filter(m=>{ // junta com o que encosta
+    if(m.k!==k||m.perdida)return true;const toca=m.s<e&&m.e>s,cola=m.c===c&&!S.slice(Math.min(m.e,e),Math.max(m.s,s)).trim();
+    if(!toca&&!cola)return true;s=Math.min(s,m.s);e=Math.max(e,m.e);if(m.n)n+=(n?'\n':'')+m.n;return false});
+  const x={i:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k,s,e,t:S.slice(s,e),c,n,d:new Date().toISOString().slice(0,10)};
+  mem.marcas.push(x);grava();aplica(i);if(mem.marcas.length===1&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return x;
+}
+function acerta(i,m){ // o livro pode ter mudado: procura o mesmo trecho mais próximo
+  const S=indice(i).s;m.perdida=false;if(S.slice(m.s,m.e)===m.t)return true;let q=-1,b=-1;
+  while((q=S.indexOf(m.t,q+1))>=0)if(b<0||Math.abs(q-m.s)<Math.abs(b-m.s))b=q;
+  if(b<0){m.perdida=true;return false}m.s=b;m.e=b+m.t.length;return true;
+}
+function aplica(i){
+  const p=partes[i];p.querySelectorAll('mark').forEach(x=>x.replaceWith(...x.childNodes));p.normalize();idx[i]=null;
+  for(const m of mem.marcas){if(m.k!==p.dataset.k||!acerta(i,m))continue;
+    for(const q of pedacos(i,m.s,m.e)){const v=q.t.data.slice(q.a,q.b);if(!v.trim()&&(/\n/.test(v)||/^(UL|OL|TR|TABLE|TBODY|SECTION|DIV)$/.test(q.t.parentElement.tagName)))continue;
+      let t=q.t;if(q.b<t.data.length)t.splitText(q.b);if(q.a)t=t.splitText(q.a);const k=document.createElement('mark');k.className='c'+m.c+(m.n?' nota':'');k.dataset.m=m.i;t.replaceWith(k);k.append(t)}
+    idx[i]=null}
+}
+const acha=id=>mem.marcas.find(m=>m.i===id);
+function apaga(m){const i=parteK(m.k);mem.marcas=mem.marcas.filter(x=>x!==m);grava();if(i>=0)aplica(i);diz('Marcação apagada','Desfazer',()=>{mem.marcas.push(m);grava();if(i>=0)aplica(i)})}
+
+/* barrinha da marcação */
+let sel=null;
+function fecha(){barra.hidden=true;sel=null;document.querySelectorAll('.rs').forEach(x=>x.remove())}
+function mostra(L,m){
+  L=L.filter(r=>r.left>=0&&r.left<W);if(!L.length)return;
+  barra.innerHTML=[1,2,3].map(c=>`<button class="bc" data-c="${c}" aria-label="Cor ${['amarela','rosa','verde'][c-1]}" aria-pressed="${!!m&&m.c===c}"><span class="cor c${c}"></span></button>`).join('')+`<button data-b="nota">${m&&m.n?'Ver nota':'Anotar'}</button><button data-b="copia">Copiar</button>${m?'<button data-b="apaga">Apagar</button>':''}`;
+  sel=m?{m}:sel;barra.hidden=false;document.querySelectorAll('.rs').forEach(x=>x.remove());
+  const t=Math.min(...L.map(r=>r.top)),b=Math.max(...L.map(r=>r.bottom)),x=(Math.min(...L.map(r=>r.left))+Math.max(...L.map(r=>r.right)))/2,w=barra.offsetWidth,h=barra.offsetHeight;
+  barra.style.left=Math.max(8,Math.min(W-w-8,x-w/2))+'px';barra.style.top=(t-h-10>54?t-h-10:b+h+14<H-50?b+10:Math.max(56,H/2-h/2))+'px';
+}
+barra.addEventListener('pointerdown',e=>e.preventDefault());
+barra.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!sel)return;let{m,r}=sel;
+  if(b.dataset.b==='copia'){copia(m?cita(parteK(m.k),m.s,m.e):cita(r.i,r.s,r.e));fecha();return}
+  if(b.dataset.b==='apaga'){fecha();apaga(m);return}
+  if(b.dataset.c){mem.cor=+b.dataset.c;if(m){m.c=mem.cor;grava();aplica(parteK(m.k))}}
+  if(!m){const S=indice(r.i).s;let a=r.s,z=r.e;while(a<z&&!letra.test(S[a]))a++;while(z>a&&/\s/.test(S[z-1]))z--;if(letra.test(S[a]))a=palavraEm(r.i,a)[0];if(letra.test(S[z-1]))z=palavraEm(r.i,z-1)[1];m=cria(r.i,a,z)}getSelection().removeAllRanges();fecha();
+  if(b.dataset.b==='nota'&&m)anota(m);
+});
+function anota(m){abre(`<h2>Anotação</h2><p class="cz">${esc(cita(parteK(m.k),m.s,m.e).slice(0,220))}</p><textarea id="tx" aria-label="Sua anotação" autofocus>${esc(m.n||'')}</textarea><div class="bot"><button class="forte" data-a="salva" data-i="${m.i}">Salvar</button><button data-a="fecha">Cancelar</button></div>`)}
+
+/* marcador de página */
+const fitaAqui=()=>mem.fitas.filter(f=>{const i=parteK(f.k);return i>=0&&i===parteDe(pag)&&paginaOff(i,f.o)===pag});
+function fita(){const s=mem.fitas.length&&fitaAqui().length>0;$('#bm').setAttribute('aria-pressed',s);$('#bm').setAttribute('aria-label',s?'Tirar o marcador desta página':'Marcar esta página')}
+$('#bm').onclick=()=>{const f=fitaAqui();if(f.length){mem.fitas=mem.fitas.filter(x=>!f.includes(x));diz('Marcador retirado')}else{const{i,o}=inicioDe(pag),S=indice(i).s;mem.fitas.push({k:partes[i].dataset.k,o,t:partes[i].classList.contains('lisa')?'':cita(i,o,palavraEm(i,Math.min(S.length,o+90))[1])});diz('Página marcada')}grava();fita()};
+$('#bc').onclick=()=>{caneta=!caneta;document.body.classList.toggle('caneta',caneta);$('#bc').setAttribute('aria-pressed',caneta);diz(caneta?'Deslize sobre o texto para marcar':'Marca-texto desligado')};
+
+/* marcações: lista, cópia; busca */
+const abas=n=>`<div class="abas"><button data-a="sum" aria-pressed="${n===1}">Sumário</button><button data-a="marcas" aria-pressed="${n===2}">Marcações</button></div>`;
+const ordem=(a,b)=>parteK(a.k)-parteK(b.k)||(a.s??a.o)-(b.s??b.o);
+function marcas(){
+  let h=abas(2);const M=[...mem.marcas].sort(ordem),F=[...mem.fitas].sort(ordem).filter(f=>parteK(f.k)>=0);
+  if(!M.length&&!F.length)h+='<p>Nada marcado ainda. Segure o dedo numa palavra e deslize, ou ligue a caneta no alto da página.</p>';
+  if(F.length)h+='<ul class="ms">'+F.map(f=>{const i=parteK(f.k);return`<li><a href="#" data-ir="${i}:${f.o}"><b>Página ${paginaOff(i,f.o)+1}</b> ${esc(f.t||'')}<small>${partes[i].dataset.t}</small></a></li>`}).join('')+'</ul>';
+  if(M.length)h+='<ul class="ms">'+M.map(m=>{const i=parteK(m.k),p=i<0||m.perdida,q=esc(p?m.t:cita(i,m.s,m.e)),n=m.n?`<i>${esc(m.n).replace(/\n/g,'<br>')}</i>`:'';
+    return`<li class="c${m.c}">`+(p?`<q>${q}</q>${n}<small>O texto do livro mudou e este trecho não está mais lá.</small>`:`<a href="#" data-ir="${i}:${m.s}"><q>${q}</q>${n}<small>${partes[i].dataset.t}, página ${paginaOff(i,m.s)+1}</small></a>`)+'</li>'}).join('')+`</ul><div class="bot"><button class="forte" data-a="exporta">Copiar tudo</button>${navigator.share?'<button data-a="envia">Compartilhar</button>':''}</div>`;
+  if(M.length||F.length)h+='<p class="cz">Suas marcações ficam só neste aparelho e neste navegador. Se limpar os dados do site, elas se perdem: copie antes.</p>';
+  abre(h,true);
+}
+function tudo(){let c='',o='Contado por justo: minhas marcações\n';for(const m of[...mem.marcas].sort(ordem)){const i=parteK(m.k),t=i<0?'':partes[i].dataset.t;if(t!==c){c=t;o+=`\n${t}\n`}o+=`\n"${i<0||m.perdida?m.t:cita(i,m.s,m.e)}"\n`+(m.n?`Nota: ${m.n}\n`:'')}return o}
+function acao(b){
+  const a=b.dataset.a,m=b.dataset.i&&acha(b.dataset.i);
+  if(a==='sum')sumario();else if(a==='marcas')marcas();else if(a==='fecha')dlg.close();else if(a==='exporta')copia(tudo());
+  else if(a==='envia')navigator.share({title:'Contado por justo',text:tudo()}).catch(()=>{});
+  else if(a==='salva'&&m){m.n=$('#tx').value.trim();grava();dlg.close();aplica(parteK(m.k));diz(m.n?'Anotação salva':'Anotação vazia')}
+  else if(a==='edita'&&m){dlg.close();mostra(rets(parteK(m.k),m.s,m.e),m)}
+}
+const chao=t=>{let s='';const mp=[];for(let i=0;i<t.length;i++){const c=/\s/.test(t[i])?' ':t[i].normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace('ς','σ');for(const x of c){if(x===' '&&s.endsWith(' '))continue;s+=x;mp.push(i)}}mp.push(t.length);return{s,mp}};
+let limpos=null;
+function busca(){abre('<h2>Buscar</h2><input type="search" id="q" aria-label="Palavra ou expressão" placeholder="Palavra, em português ou grego" autocomplete="off" autofocus><div id="rq" aria-live="polite"></div>',true)}
+corpo.addEventListener('input',e=>{
+  if(e.target.id!=='q')return;const q=chao(e.target.value).s.trim(),o=$('#rq');if(q.length<2){o.innerHTML='';return}
+  limpos=limpos||partes.map((p,i)=>p.classList.contains('lisa')?null:chao(indice(i).s));let n=0,h='';
+  limpos.forEach((l,i)=>{if(!l)return;let k=-1;while((k=l.s.indexOf(q,k+1))>=0){n++;if(n>80)continue;const a=l.mp[k],z=l.mp[k+q.length-1]+1,S=indice(i).s;let u=Math.max(0,a-45);while(u>0&&letra.test(S[u-1]))u--;let v=Math.min(S.length,z+60);while(v<S.length&&letra.test(S[v]))v++;
+    h+=`<li><a href="#" data-ir="${i}:${a}:${z}">${esc(cita(i,u,a,1))}<b>${esc(cita(i,a,z,1))}</b>${esc(cita(i,z,v,1))}<small>${partes[i].dataset.t}, página ${paginaOff(i,a)+1}</small></a></li>`}});
+  o.innerHTML=`<p class="cz" style="margin-top:10px">${n?n+(n===1?' lugar':' lugares')+(n>80?', mostrando 80':''):'Nada encontrado'}</p><ul class="ms">${h}</ul>`;
+});
+$('#bq').onclick=busca;
+
+/* dedo e mouse: tocar, virar, segurar para marcar */
+let x0=null,y0,t0,dx=0,arrastou=false,espera=0;
+function toque(alvo,x){
+  const mk=alvo.closest('mark'),a=alvo.closest('a');
+  if(!barra.hidden){const era=sel&&sel.m;fecha();if(!mk||(era&&era.i===mk.dataset.m))return}
+  if(a&&a.hash){if(a.closest('sup'))nota(a);else{const el=document.getElementById(a.hash.slice(1));if(el)vira(paginaDe(el))}return}
+  const g=alvo.closest('[data-g]');if(g){palavra(g,mk);return}
+  if(mk){const m=acha(mk.dataset.m);if(m)mostra(rets(parteK(m.k),m.s,m.e),m);return}
+  const z=x/W;if(z<.27)passa(-1);else if(z>.73)passa(1);else document.body.classList.toggle('sem-barras');
+}
+// no toque, o livro cuida de tudo: sem isto o celular abriria a seleção própria dele ao segurar
+livro.addEventListener('touchstart',e=>{if(e.touches.length===1&&e.cancelable)e.preventDefault()},{passive:false});
+livro.addEventListener('contextmenu',e=>{if(x0!==null||marcando)e.preventDefault()});
+livro.addEventListener('mousedown',e=>{if(caneta&&e.button===0)e.preventDefault()});
+livro.addEventListener('pointerdown',e=>{
+  arrastou=false;clearTimeout(espera);const mouse=e.pointerType==='mouse';
+  if(!e.isPrimary){if(marcando){marcando=null;fecha()}x0=null;return}
+  if(mouse&&(!caneta||e.button)){x0=null;return}
+  x0=e.clientX;y0=e.clientY;t0=e.timeStamp;dx=0;
+  if(!mouse)espera=setTimeout(()=>{if(x0===null||arrastou||virada)return;fecha();if(pega(x0,y0)){arrastou=true;if(navigator.vibrate)navigator.vibrate(12)}},360);
+});
 livro.addEventListener('pointermove',e=>{
-  if(x0===null||!e.isPrimary||String(getSelection()))return;dx=e.clientX-x0;
+  if(x0===null||!e.isPrimary)return;if(marcando){segue(e.clientX,e.clientY);return}
+  dx=e.clientX-x0;const dy=e.clientY-y0;
   if(!arrastou){
-    if(Math.abs(dx)<=10||Math.abs(dx)<=Math.abs(e.clientY-y0))return;
-    arrastou=true;termina();const n=pag+(dx<0?1:-1);if(n>=0&&n<total&&!calmo.matches)comeca(pag,n);
+    if(Math.hypot(dx,dy)>10)clearTimeout(espera);
+    if(caneta){if(Math.hypot(dx,dy)<7)return;arrastou=true;clearTimeout(espera);fecha();if(pega(x0,y0))segue(e.clientX,e.clientY);return}
+    if(Math.abs(dx)<=10||Math.abs(dx)<=Math.abs(dy))return;
+    arrastou=true;fecha();termina();const n=pag+(dx<0?1:-1);if(n>=0&&n<total&&!calmo.matches){comeca(pag,n);som('dobra')}
   }
+  if(caneta)return;
   const v=virada;if(!v){pinta(false,dx/4);return}
   poe(v,Math.max(v.fim,Math.min(W,(v.frente?W:v.fim)+dx*1.5)));
 });
 const solta=e=>{
-  if(x0===null)return;x0=null;if(!arrastou)return;
+  clearTimeout(espera);if(x0===null||!e.isPrimary)return;const x=x0,y=y0;x0=null;
+  if(marcando){if(e.type==='pointerup')solta2();else{marcando=null;fecha()}return}
+  if(!arrastou){if(e.type==='pointerup'&&e.pointerType!=='mouse'&&Math.hypot(e.clientX-x,e.clientY-y)<12)toque(e.target,x);return}
+  if(caneta)return;
   const v=virada,passou=e.type==='pointerup'&&(Math.abs(dx)>W*.22||Math.abs(dx)/(e.timeStamp-t0)>.35);
   if(!v){if(passou&&calmo.matches)vai(pag+(dx<0?1:-1),false);else pinta(true);return}
   if(passou&&(dx<0)===v.frente)conclui(v);else corre(v,v.frente?W:v.fim);
 };
-livro.addEventListener('pointerup',solta);livro.addEventListener('pointercancel',solta);
-livro.addEventListener('click',e=>{
-  const a=e.target.closest('a');if(a&&a.hash)e.preventDefault();
-  if(arrastou){arrastou=false;return}
-  if(a&&a.hash){if(a.closest('sup'))nota(a);else{const el=document.getElementById(a.hash.slice(1));if(el)vira(paginaDe(el))}return}
-  if(a)return;
-  const g=e.target.closest('[data-g]');if(g){palavra(g);return}
-  if(String(getSelection()))return;
-  const z=e.clientX/W;if(z<.27)passa(-1);else if(z>.73)passa(1);else document.body.classList.toggle('sem-barras');
-});
+addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
+livro.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash)e.preventDefault();if(arrastou){arrastou=false;return}if(sel&&sel.r)return;if(!getSelection().isCollapsed)return;toque(e.target,e.clientX)});
+// com mouse, seleciona-se como sempre e a barrinha aparece
+addEventListener('mousedown',e=>{if(!barra.contains(e.target)&&sel&&sel.r)fecha()});
+addEventListener('mouseup',e=>{if(caneta||dlg.open||barra.contains(e.target))return;setTimeout(()=>{
+  const g=getSelection();if(g.isCollapsed||!g.rangeCount)return;const r=g.getRangeAt(0),i=partes.findIndex(p=>p.contains(r.startContainer)&&p.contains(r.endContainer));if(i<0)return;
+  let s=null,f=null;for(const x of indice(i).n){if(!r.intersectsNode(x.t))continue;const a=x.t===r.startContainer?r.startOffset:0,b=x.t===r.endContainer?r.endOffset:x.t.data.length;if(b<=a)continue;if(s===null)s=x.o+a;f=x.o+b}
+  if(s===null||!indice(i).s.slice(s,f).trim())return;sel={r:{i,s,e:f}};mostra(rets(i,s,f),null)},0)});
 addEventListener('keydown',e=>{
   if(dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,g=document.activeElement;
-  if((k==='Enter'||k===' ')&&g&&g.dataset&&g.dataset.g){e.preventDefault();palavra(g);return}
+  if((k==='Enter'||k===' ')&&g&&g.dataset&&g.dataset.g){e.preventDefault();palavra(g,g.closest('mark')||g.querySelector('mark'));return}
   if(g&&/^(BUTTON|INPUT)$/.test(g.tagName)&&(k===' '||k==='Enter'||(g.tagName==='INPUT'&&k!=='Escape')))return;
   if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();passa(k===' '&&e.shiftKey?-1:1)}
   else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();passa(-1)}
-  else if(k==='Home')vira(0);else if(k==='End')vira(total-1);
+  else if(k==='Escape')fecha();else if(k==='Home')vira(0);else if(k==='End')vira(total-1);
 });
 let roda=0;livro.addEventListener('wheel',e=>{if(e.ctrlKey)return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX,n=Date.now();if(Math.abs(d)<12||n-roda<420)return;roda=n;passa(d>0?1:-1)},{passive:true});
 livro.addEventListener('focusin',e=>{livro.scrollLeft=0;const n=paginaDe(e.target);if(n!==pag&&e.target.matches(':focus-visible'))vai(n,false)});
 livro.addEventListener('scroll',()=>{livro.scrollLeft=livro.scrollTop=0});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refaz,120)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(dlg.open&&innerWidth===W&&document.activeElement.matches('textarea,input'))return;refaz()},120)});
+dlg.addEventListener('close',()=>{if(innerHeight!==H||innerWidth!==W)refaz()});
 
+partes.forEach((p,i)=>{if(mem.marcas.some(m=>m.k===p.dataset.k))aplica(i)});
 ancora=mem.pos||null;refaz();document.fonts.ready.then(refaz);
-window.__leitor={vai,vira,comeca,poe,termina,estado:()=>({pag,total,cols,W,H,ini,ancora,margem:R.classList.contains('margem')})};
+window.__leitor={papel,som,som_estado:()=>ac&&ac.state,mem,cita,paginaOff,parteK,indice,tudo,aplica,vai,vira,comeca,poe,termina,estado:()=>({pag,total,cols,W,H,ini,ancora,margem:R.classList.contains('margem')})};
 })();
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>

@@ -1,5 +1,5 @@
 // Rede primeiro, cópia guardada quando não há internet. Só mexe nos caches deste livro.
-const NOME='contado-por-justo-7f24679fb1',ARQ=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+const NOME='contado-por-justo-8dd3c97f96',ARQ=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NOME).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('contado-por-justo-')&&n!==NOME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
