@@ -1,7 +1,7 @@
 {
  "name": "Contado por justo",
  "short_name": "Contado",
- "description": "A salvação na confissão luterana, conferida palavra por palavra no texto bíblico. Protótipo com três capítulos.",
+ "description": "A salvação na confissão luterana, conferida palavra por palavra no texto bíblico. Protótipo com cinco capítulos e a Confissão de Augsburgo (artigos I a XXI).",
  "lang": "pt-BR",
  "start_url": "./",
  "scope": "./",
