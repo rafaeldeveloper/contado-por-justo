@@ -94,6 +94,15 @@ dialog h2{font-size:25px;line-height:1.15;margin:0 40px 8px 0;color:var(--vinho)
 .aj button{min-width:46px;height:44px;padding:0 12px;border:1px solid var(--fio);border-radius:6px;background:none;cursor:pointer}.aj button[aria-pressed=true]{border:2px solid var(--sombra)}
 .aj [data-t=claro]{background:#FFFDFB;color:#1B1718}.aj [data-t=sepia]{background:#F4E9D8;color:#2B211B}.aj [data-t=escuro]{background:#1A1415;color:#E6DBD7}
 @media(prefers-reduced-motion:reduce){#trilho.anda{transition:none}}
+/* virada de folha */
+#virada{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#virada>*{position:absolute;top:0;left:0;height:100%;will-change:transform}
+.vista,.verso{width:var(--W);overflow:hidden;background:var(--papel)}.vista.escura{background:var(--capa)}.larga .vista.escura{background:var(--capa2)}
+.verso.escura{background:#74303f}.verso:not(.vista):not(.escura){background:color-mix(in srgb,var(--papel) 95%,var(--ink))}
+.dobra,.queda,.borda{transform-origin:0 0}
+.dobra{width:100px;background:linear-gradient(90deg,transparent,#ffffff26 45%,#0000000a 65%,#00000038)}
+.queda{width:46px;background:linear-gradient(90deg,#00000052,#0000001c 40%,transparent)}
+.borda{width:34px;background:linear-gradient(270deg,#0000003d,#00000012 45%,transparent);border-right:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
 </style></head><body>
 <header><button id="bs" type="button">Sumário</button><span id="onde"></span><button id="ba" type="button" aria-label="Ajustes de leitura">Aa</button></header>
 <main id="livro"><div id="trilho">
@@ -449,6 +458,7 @@ function volta(){
 }
 function pinta(anima,dx=0){trilho.classList.toggle('anda',!!anima);trilho.style.transform=`translate3d(${-pag*W+dx}px,0,0)`}
 function vai(n,anima=true,salva=true){
+  termina();
   pag=Math.max(0,Math.min(total-1,n));pinta(anima);
   const i=parteDe(pag),pc=total>1?Math.round(pag/(total-1)*100):100,fx=$('#faixa');
   document.body.classList.toggle('em-capa',partes[i].classList.contains('lisa'));
@@ -456,13 +466,51 @@ function vai(n,anima=true,salva=true){
   fx.value=pag+1;fx.style.setProperty('--pc',pc+'%');fx.setAttribute('aria-valuetext',`página ${pag+1} de ${total}`);
   if(salva)marca();
 }
-function refaz(){monta();vai(volta(),false,false)}
-const passa=d=>vai(pag+d);
+function refaz(){termina();monta();vai(volta(),false,false)}
+
+/* virada de folha: e = borda da folha, f = linha da dobra. À esquerda de f está a folha de cima; entre e e f, o verso; à direita, a de baixo */
+let virada=null;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+function vista(n){
+  const i=parteDe(n),d=document.createElement('div'),c=partes[i].cloneNode(true);d.className='vista'+(c.classList.contains('lisa')?' escura':'');
+  c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.style.transform=`translateX(${-(n-ini[i])*W}px)`;d.append(c);return d;
+}
+function comeca(de,para){
+  const frente=para>de,cima=frente?de:para,baixo=frente?para:de,lisa=n=>partes[parteDe(n)].classList.contains('lisa');
+  const uma=cols===1||lisa(de)||lisa(para),el=document.createElement('div');el.id='virada';el.inert=true;el.setAttribute('aria-hidden','true');
+  const topo=vista(cima),verso=uma?document.createElement('div'):vista(baixo);verso.classList.add('verso');if(uma&&lisa(cima))verso.classList.add('escura');
+  const [borda,dobra,queda]=['borda','dobra','queda'].map(c=>{const x=document.createElement('div');x.className=c;return x});
+  el.append(topo,queda,borda,verso,dobra);livro.append(el);
+  virada={el,topo,verso,borda,dobra,queda,frente,para,baixo,fim:uma?-W:0,raf:0};
+  assenta(virada);poe(virada,frente?W:virada.fim);return virada;
+}
+const assenta=v=>{trilho.classList.remove('anda');trilho.style.transform=`translate3d(${-v.baixo*W}px,0,0)`};
+function poe(v,e){
+  v.e=e;const f=(W+e)/2,l=f-e,s=Math.min(1,l/100);
+  v.topo.style.clipPath=`inset(0 ${W-f}px 0 0)`;
+  v.verso.style.transform=`translate3d(${e}px,0,0)`;v.verso.style.clipPath=`inset(0 ${Math.max(0,W-l)}px 0 0)`;
+  v.dobra.style.transform=`translate3d(${f-100*s}px,0,0) scaleX(${s})`;
+  v.queda.style.transform=`translate3d(${f}px,0,0) scaleX(${s})`;v.borda.style.transform=`translate3d(${e-34}px,0,0)`;v.borda.style.opacity=s;
+}
+function corre(v,alvo){
+  const a=v.e,t0=performance.now(),ms=Math.max(160,520*Math.abs(alvo-a)/Math.max(1,W-v.fim));
+  const passo=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms)),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;poe(v,a+(alvo-a)*q);if(k<1)v.raf=requestAnimationFrame(passo);else termina()};
+  v.raf=requestAnimationFrame(passo);
+}
+function termina(){if(!virada)return;cancelAnimationFrame(virada.raf);virada.el.remove();virada=null;pinta(false)}
+function vira(n){
+  n=Math.max(0,Math.min(total-1,n));if(n===pag)return;if(calmo.matches)return vai(n,false);
+  const de=pag;vai(n,false);const v=comeca(de,n);corre(v,v.frente?v.fim:W);
+}
+function conclui(v){ // o dedo soltou: a página passa a ser a nova, sem desmontar a folha
+  virada=null;vai(v.para,false);virada=v;assenta(v);corre(v,v.frente?v.fim:W);
+}
+const passa=d=>vira(pag+d);
 
 /* folha: notas, palavras, sumário, ajustes */
 function abre(html,lado){corpo.innerHTML=html;dlg.classList.toggle('lado',!!lado);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='fecha')dlg.close();
-  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();dlg.close();const el=document.getElementById(a.hash.slice(1));if(el)vai(paginaDe(el))}});
+  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();dlg.close();const el=document.getElementById(a.hash.slice(1));if(el)vira(paginaDe(el))}});
 function nota(a){const li=document.getElementById(a.hash.slice(1));if(!li)return;const c=li.cloneNode(true);c.querySelectorAll('a').forEach(x=>x.remove());abre(`<h2>Nota ${a.textContent}</h2><p>${c.innerHTML}</p>`)}
 function palavra(el){
   const fo=el.dataset.g,x=GL.formas[fo]||{},l=GL.lemas[x.l||fo];if(!l)return;
@@ -491,13 +539,26 @@ $('#bs').onclick=sumario;$('#ba').onclick=ajustes;$('#faixa').oninput=e=>vai(+e.
 /* virar a página */
 let x0=null,y0,t0,dx=0,arrastou=false;
 livro.addEventListener('pointerdown',e=>{arrastou=false;if(e.pointerType==='mouse'||!e.isPrimary){x0=null;return}x0=e.clientX;y0=e.clientY;t0=e.timeStamp;dx=0});
-livro.addEventListener('pointermove',e=>{if(x0===null||!e.isPrimary||String(getSelection()))return;dx=e.clientX-x0;if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(e.clientY-y0)){arrastou=true;const borda=(pag===0&&dx>0)||(pag===total-1&&dx<0);pinta(false,borda?dx/4:dx)}});
-const solta=e=>{if(x0===null)return;x0=null;if(!arrastou)return;const rapido=Math.abs(dx)/(e.timeStamp-t0)>.35;if(e.type==='pointerup'&&(Math.abs(dx)>W*.22||rapido))passa(dx<0?1:-1);else pinta(true)};
+livro.addEventListener('pointermove',e=>{
+  if(x0===null||!e.isPrimary||String(getSelection()))return;dx=e.clientX-x0;
+  if(!arrastou){
+    if(Math.abs(dx)<=10||Math.abs(dx)<=Math.abs(e.clientY-y0))return;
+    arrastou=true;termina();const n=pag+(dx<0?1:-1);if(n>=0&&n<total&&!calmo.matches)comeca(pag,n);
+  }
+  const v=virada;if(!v){pinta(false,dx/4);return}
+  poe(v,Math.max(v.fim,Math.min(W,(v.frente?W:v.fim)+dx*1.5)));
+});
+const solta=e=>{
+  if(x0===null)return;x0=null;if(!arrastou)return;
+  const v=virada,passou=e.type==='pointerup'&&(Math.abs(dx)>W*.22||Math.abs(dx)/(e.timeStamp-t0)>.35);
+  if(!v){if(passou&&calmo.matches)vai(pag+(dx<0?1:-1),false);else pinta(true);return}
+  if(passou&&(dx<0)===v.frente)conclui(v);else corre(v,v.frente?W:v.fim);
+};
 livro.addEventListener('pointerup',solta);livro.addEventListener('pointercancel',solta);
 livro.addEventListener('click',e=>{
   const a=e.target.closest('a');if(a&&a.hash)e.preventDefault();
   if(arrastou){arrastou=false;return}
-  if(a&&a.hash){if(a.closest('sup'))nota(a);else{const el=document.getElementById(a.hash.slice(1));if(el)vai(paginaDe(el))}return}
+  if(a&&a.hash){if(a.closest('sup'))nota(a);else{const el=document.getElementById(a.hash.slice(1));if(el)vira(paginaDe(el))}return}
   if(a)return;
   const g=e.target.closest('[data-g]');if(g){palavra(g);return}
   if(String(getSelection()))return;
@@ -509,7 +570,7 @@ addEventListener('keydown',e=>{
   if(g&&/^(BUTTON|INPUT)$/.test(g.tagName)&&(k===' '||k==='Enter'||(g.tagName==='INPUT'&&k!=='Escape')))return;
   if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();passa(k===' '&&e.shiftKey?-1:1)}
   else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();passa(-1)}
-  else if(k==='Home')vai(0);else if(k==='End')vai(total-1);
+  else if(k==='Home')vira(0);else if(k==='End')vira(total-1);
 });
 let roda=0;livro.addEventListener('wheel',e=>{if(e.ctrlKey)return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX,n=Date.now();if(Math.abs(d)<12||n-roda<420)return;roda=n;passa(d>0?1:-1)},{passive:true});
 livro.addEventListener('focusin',e=>{livro.scrollLeft=0;const n=paginaDe(e.target);if(n!==pag&&e.target.matches(':focus-visible'))vai(n,false)});
@@ -517,6 +578,6 @@ livro.addEventListener('scroll',()=>{livro.scrollLeft=livro.scrollTop=0});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refaz,120)});
 
 ancora=mem.pos||null;refaz();document.fonts.ready.then(refaz);
-window.__leitor={vai,estado:()=>({pag,total,cols,W,H,ini,ancora,margem:R.classList.contains('margem')})};
+window.__leitor={vai,vira,comeca,poe,termina,estado:()=>({pag,total,cols,W,H,ini,ancora,margem:R.classList.contains('margem')})};
 })();
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
